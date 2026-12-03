@@ -1,0 +1,160 @@
+{
+  "status": "ready",
+  "model_name": "XGBoost",
+  "model_version": "1.0",
+  "n_samples": 15000,
+  "train_samples": 11700,
+  "test_samples": 3300,
+  "class_distribution": {
+    "Normal": 10962,
+    "Suspicious": 2537,
+    "High Risk": 1346,
+    "Fraudulent": 155
+  },
+  "accuracy": 0.9596969696969697,
+  "macro_precision": 0.8312584207260598,
+  "macro_recall": 0.8107209456759147,
+  "macro_f1": 0.8199316290860053,
+  "weighted_precision": 0.959264752129036,
+  "weighted_recall": 0.9596969696969697,
+  "weighted_f1": 0.9590809726412787,
+  "roc_auc_ovr": 0.9758568490480122,
+  "classes": [
+    "Fraudulent",
+    "High Risk",
+    "Normal",
+    "Suspicious"
+  ],
+  "confusion_matrix": [
+    [
+      18,
+      15,
+      0,
+      1
+    ],
+    [
+      17,
+      238,
+      0,
+      41
+    ],
+    [
+      0,
+      0,
+      2401,
+      11
+    ],
+    [
+      0,
+      5,
+      43,
+      510
+    ]
+  ],
+  "classification_report": {
+    "Fraudulent": {
+      "precision": 0.5142857142857142,
+      "recall": 0.5294117647058824,
+      "f1-score": 0.5217391304347826,
+      "support": 34.0
+    },
+    "High Risk": {
+      "precision": 0.9224806201550387,
+      "recall": 0.8040540540540541,
+      "f1-score": 0.8592057761732852,
+      "support": 296.0
+    },
+    "Normal": {
+      "precision": 0.9824058919803601,
+      "recall": 0.9954394693200663,
+      "f1-score": 0.9888797364085667,
+      "support": 2412.0
+    },
+    "Suspicious": {
+      "precision": 0.9058614564831261,
+      "recall": 0.9139784946236559,
+      "f1-score": 0.9099018733273863,
+      "support": 558.0
+    },
+    "accuracy": 0.9596969696969697,
+    "macro avg": {
+      "precision": 0.8312584207260598,
+      "recall": 0.8107209456759147,
+      "f1-score": 0.8199316290860053,
+      "support": 3300.0
+    },
+    "weighted avg": {
+      "precision": 0.959264752129036,
+      "recall": 0.9596969696969697,
+      "f1-score": 0.9590809726412787,
+      "support": 3300.0
+    }
+  },
+  "per_class": {
+    "Fraudulent": {
+      "precision": 0.5142857142857142,
+      "recall": 0.5294117647058824,
+      "f1": 0.5217391304347826,
+      "support": 34
+    },
+    "High Risk": {
+      "precision": 0.9224806201550387,
+      "recall": 0.8040540540540541,
+      "f1": 0.8592057761732852,
+      "support": 296
+    },
+    "Normal": {
+      "precision": 0.9824058919803601,
+      "recall": 0.9954394693200663,
+      "f1": 0.9888797364085667,
+      "support": 2412
+    },
+    "Suspicious": {
+      "precision": 0.9058614564831261,
+      "recall": 0.9139784946236559,
+      "f1": 0.9099018733273863,
+      "support": 558
+    }
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "best_cv_macro_f1": 0.7144036800556551,
+      "best_params": {
+        "classifier__C": 0.15
+      },
+      "accuracy": 0.8645454545454545,
+      "macro_f1": 0.7307756664211265
+    },
+    "Decision Tree": {
+      "best_cv_macro_f1": 0.707819270530963,
+      "best_params": {
+        "classifier__min_samples_leaf": 20,
+        "classifier__max_depth": 12
+      },
+      "accuracy": 0.9233333333333333,
+      "macro_f1": 0.710100115036789
+    },
+    "Random Forest": {
+      "best_cv_macro_f1": 0.7114629684888577,
+      "best_params": {
+        "classifier__n_estimators": 300,
+        "classifier__min_samples_leaf": 1,
+        "classifier__max_depth": null
+      },
+      "accuracy": 0.9624242424242424,
+      "macro_f1": 0.7518325753029529
+    },
+    "XGBoost": {
+      "best_cv_macro_f1": 0.8081173514083928,
+      "best_params": {
+        "classifier__n_estimators": 260,
+        "classifier__max_depth": 3,
+        "classifier__learning_rate": 0.1
+      },
+      "accuracy": 0.9596969696969697,
+      "macro_f1": 0.8199316290860053
+    }
+  },
+  "accuracy_note": "Accuracy can hide missed rare fraud: inspect Fraudulent recall/F1 and the confusion matrix alongside macro F1.",
+  "label_note": "Synthetic rule-based labels are a teaching signal, not independently verified fraud outcomes."
+}
